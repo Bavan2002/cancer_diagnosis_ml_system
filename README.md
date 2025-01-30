@@ -22,17 +22,40 @@ cancer_diagnosis_ml_system/
 ├── data/
 │   └── data.csv                 # Wisconsin Breast Cancer dataset
 ├── models/                      # Saved trained models
+│   ├── cancer_diagnosis_model.pkl
+│   └── data_processor.pkl
 ├── visualizations/              # Generated plots and charts
 ├── data_preprocessing.py        # Data loading and preprocessing utilities
 ├── model_training.py            # ML model implementations
 ├── train.py                     # Training pipeline script
 ├── app.py                       # Streamlit web application
 ├── visualization.py             # Plotting and visualization functions
-├── requirements.txt             # Python dependencies
+├── pyproject.toml               # uv project configuration
+├── uv.lock                      # Locked dependencies
+├── requirements.txt             # Python dependencies (pip)
 └── README.md                    # This file
 ```
 
 ## Installation
+
+This project uses [uv](https://github.com/astral-sh/uv) for fast, reliable Python package management.
+
+### Option 1: Using uv (Recommended)
+
+1. Clone this repository or download the project files
+
+2. Install dependencies with uv:
+```bash
+uv sync
+```
+
+3. All commands can be run with `uv run`:
+```bash
+uv run train.py
+uv run streamlit run app.py
+```
+
+### Option 2: Traditional pip
 
 1. Clone this repository or download the project files
 
@@ -47,6 +70,12 @@ pip install -r requirements.txt
 
 Run the training pipeline to train and compare all models:
 
+**With uv:**
+```bash
+uv run train.py
+```
+
+**With pip:**
 ```bash
 python train.py
 ```
@@ -64,6 +93,12 @@ This will:
 
 Launch the Streamlit web interface:
 
+**With uv:**
+```bash
+uv run streamlit run app.py
+```
+
+**With pip:**
 ```bash
 streamlit run app.py
 ```
@@ -149,7 +184,8 @@ The system generates several visualization plots:
 
 ## Technical Requirements
 
-- Python 3.8+
+- Python 3.10+
+- uv (recommended) or pip
 - scikit-learn 1.3+
 - pandas 2.0+
 - numpy 1.24+
